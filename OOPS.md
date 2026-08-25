@@ -242,23 +242,35 @@ Go achieves polymorphism mainly through interfaces.
 
 ---
 
-# 8. Inheritance
+## 8. Inheritance
 
-Go **does not support traditional inheritance**.
+Inheritance means a child type gets properties and behavior from a parent type. It represents an **IS-A** relationship.
 
-No:
+**Examples:**
+* Dog IS-A Animal
+* Car IS-A Vehicle
+* Manager IS-A Employee
 
-```text
-class Dog extends Animal
-```
+Traditional OOP languages support structures like:
+`Animal` $\rightarrow$ `Dog`
 
-Instead, Go prefers **composition**.
+The child can reuse behavior from the parent.
+
+### Inheritance in Go
+Go does not support traditional class inheritance. There is no `class Dog extends Animal`. Go instead prefers **composition**.
 
 ---
 
-# 9. Composition
+## 9. Composition
 
-Composition = **HAS-A relationship**.
+Composition means building a type by combining other types. It represents a **HAS-A** relationship.
+
+**Examples:**
+* Car HAS-A Engine
+* Computer HAS-A CPU
+* Order HAS-A Customer
+
+**Example:**
 
 ```go
 type Engine struct{}
@@ -268,29 +280,50 @@ func (e Engine) Start() {
 }
 
 type Car struct {
-	Engine
+	engine Engine
+}
+
+func main() {
+	car := Car{}
+	car.engine.Start()
 }
 ```
 
-```go
-car := Car{}
-car.Start()
-```
-
-### Inheritance vs Composition
-
-```text
-Inheritance → IS-A
-Composition  → HAS-A
-```
-
-Go prefers:
-
-```text
-Composition over inheritance
-```
+In this example, `Car` does not become an `Engine`; it simply has an `Engine`.
 
 ---
+
+## 10. Composition vs Inheritance
+
+Both are used for code reuse, but the relationship is different:
+* **Inheritance** $\rightarrow$ IS-A
+* **Composition** $\rightarrow$ HAS-A
+
+### Inheritance
+Inheritance creates a parent-child relationship (`Animal` $\rightarrow$ `Dog`). The child reuses behavior from the parent. 
+
+However, inheritance can create **tight coupling**. If the parent changes, child types can be affected. Large inheritance hierarchies can also become difficult to understand:
+`A` $\rightarrow$ `B` $\rightarrow$ `C` $\rightarrow$ `D`
+
+To understand `D`, you may need to understand behavior coming from several parent types.
+
+### Composition
+Composition builds a type from smaller components:
+`Car` $\rightarrow$ `Engine`, `Wheels`, `GPS`, `AC`
+
+The relationships are:
+* Car HAS-A Engine
+* Car HAS-A Wheels
+* Car HAS-A GPS
+* Car HAS-A AC
+
+Each component has its own responsibility. This usually results in:
+* Lower coupling
+* Better flexibility
+* Easier testing
+* Easier replacement of components
+* Better maintainability
+-----
 
 # 10. Embedding
 
