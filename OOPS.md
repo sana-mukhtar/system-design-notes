@@ -139,10 +139,29 @@ payment.Pay(100)
 
 ### Encapsulation vs Abstraction
 
-```text
-Encapsulation → Protect data
-Abstraction   → Hide complexity
-```
+| Encapsulation | Abstraction |
+|---|---|
+| Protects data | Hides implementation complexity |
+| Controls access to data | Controls what functionality is exposed |
+| Focuses mainly on **data** | Focuses mainly on **behavior** |
+| Prevents unwanted/invalid changes | Hides unnecessary details |
+| Go: unexported fields + methods | Go: interfaces |
+| Example: hiding `balance` | Example: exposing `Pay()` without its internal logic |
+
+### Simple Real-World Example
+
+Think about an **ATM**:
+
+**Encapsulation:**
+
+- Your bank balance is protected.
+- You cannot directly change your balance.
+- You use operations like deposit and withdraw.
+
+**Abstraction:**
+
+- You select **Withdraw ₹500**.
+- You don't need to know how the bank verifies your account, checks the balance, or processes the transaction.
 
 ---
 
@@ -172,7 +191,7 @@ No `implements` keyword in Go.
 
 ```text
 Interface → What
-Struct     → Data + implementation
+Struct    → Data + implementation
 ```
 
 ---
