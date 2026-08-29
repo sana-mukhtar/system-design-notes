@@ -136,3 +136,45 @@ Now `Penguin` doesn't need to implement `Fly()`.
 ### 🧠 Remember
 
 > **Child should behave like its parent without breaking the code.**
+
+# I — Interface Segregation Principle (ISP)
+
+> **A class should not be forced to implement methods it doesn't need.**
+
+### Simple Meaning
+
+**Prefer small, focused interfaces.**
+
+### ❌ Bad Example
+
+```go
+type Worker interface {
+	Work()
+	Eat()
+	Sleep()
+}
+```
+
+A `Robot` only needs `Work()`, but is forced to implement `Eat()` and `Sleep()`.
+
+### ✅ Good Example
+
+```go
+type Worker interface {
+	Work()
+}
+
+type Eater interface {
+	Eat()
+}
+
+type Sleeper interface {
+	Sleep()
+}
+```
+
+Now each type implements only the interfaces it needs.
+
+### 🧠 Remember
+
+> **Don't force a type to depend on methods it doesn't use.**
