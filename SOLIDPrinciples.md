@@ -89,3 +89,50 @@ without changing the existing `Payment` implementations.
 ### 🧠 Remember
 
 > **Add new behavior → Extend the code, don't modify existing code.**
+
+# L — Liskov Substitution Principle (LSP)
+
+> **A child type should be usable wherever its parent type is expected.**
+
+### Simple Meaning
+
+**Replacing the parent with the child should not break the code.**
+
+### ❌ Bad Example
+
+```go
+type Bird interface {
+	Fly()
+}
+
+type Penguin struct{}
+
+func (Penguin) Fly() {
+	panic("Penguin can't fly")
+}
+```
+
+`Penguin` cannot properly behave like a `Bird` that can fly.
+
+### ✅ Good Example
+
+```go
+type Bird interface {
+	Eat()
+}
+
+type FlyingBird interface {
+	Bird
+	Fly()
+}
+
+type Penguin struct{}
+
+func (Penguin) Eat() {}
+```
+
+Now `Penguin` doesn't need to implement `Fly()`.
+
+### 🧠 Remember
+
+> **Child should behave like its parent without breaking the code.**
