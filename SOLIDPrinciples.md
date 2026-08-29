@@ -37,3 +37,55 @@ Each service has **one responsibility**.
 ### 🧠 Remember
 
 **SRP = One responsibility → One reason to change**
+
+# O — Open/Closed Principle (OCP)
+
+> **A class/module should be open for extension but closed for modification.**
+
+### Simple Meaning
+
+**Add new behavior without changing existing code.**
+
+### ❌ Bad Example
+
+```go
+func Pay(method string) {
+	if method == "card" {
+		// Card payment
+	} else if method == "upi" {
+		// UPI payment
+	}
+}
+```
+
+Adding a new payment method means **modifying existing code**.
+
+### ✅ Good Example
+
+```go
+type Payment interface {
+	Pay()
+}
+
+type Card struct{}
+
+func (Card) Pay() {}
+
+type UPI struct{}
+
+func (UPI) Pay() {}
+```
+
+Now we can add:
+
+```go
+type PayPal struct{}
+
+func (PayPal) Pay() {}
+```
+
+without changing the existing `Payment` implementations.
+
+### 🧠 Remember
+
+> **Add new behavior → Extend the code, don't modify existing code.**
