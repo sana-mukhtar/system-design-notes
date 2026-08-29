@@ -139,6 +139,8 @@ Now `Penguin` doesn't need to implement `Fly()`.
 
 # I — Interface Segregation Principle (ISP)
 
+Segregate = Separate.
+
 > **A class should not be forced to implement methods it doesn't need.**
 
 ### Simple Meaning
@@ -178,3 +180,68 @@ Now each type implements only the interfaces it needs.
 ### 🧠 Remember
 
 > **Don't force a type to depend on methods it doesn't use.**
+
+# D — Dependency Inversion Principle (DIP)
+
+> **High-level code should depend on abstractions, not concrete implementations.**
+
+### ❌ Bad Example
+
+```go
+type EmailService struct{}
+
+func (EmailService) Send(message string) {}
+
+type UserService struct {
+	email EmailService
+}
+```
+
+`UserService` directly depends on `EmailService`.
+
+If we want to use SMS, we need to change `UserService`.
+
+### ✅ Good Example
+
+```go
+type Notifier interface {
+	Send(message string)
+}
+
+type Email struct{}
+
+func (Email) Send(message string) {}
+
+type SMS struct{}
+
+func (SMS) Send(message string) {}
+
+type UserService struct {
+	notifier Notifier
+}
+```
+
+Now `UserService` depends on the **`Notifier` interface**, not `Email` or `SMS`.
+
+```go
+userService := UserService{
+	notifier: Email{},
+}
+```
+
+or:
+
+```go
+userService := UserService{
+	notifier: SMS{},
+}
+```
+
+### 🧠 Remember
+
+> **High-level code → Interface ← Low-level implementation**
+
+**DIP = Depend on abstractions, not concrete implementations.**
+
+> **P.S. I found this [link](https://medium.com/backticks-tildes/the-s-o-l-i-d-principles-in-pictures-b34ce2f1e898) way better to understand SOLID through diagrams.**
+
